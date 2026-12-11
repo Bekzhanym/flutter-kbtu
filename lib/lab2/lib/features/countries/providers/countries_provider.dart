@@ -1,10 +1,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:trip_planner/core/api/api_exception.dart';
 import 'package:trip_planner/features/countries/models/country_model.dart';
+import 'package:trip_planner/features/countries/models/country_region.dart';
 import 'package:trip_planner/features/countries/repository/country_repository.dart';
 
 class CountriesProvider extends ChangeNotifier {
-  CountriesProvider(this._repo);
+  CountriesProvider(this._repo, {this.region});
 
   final CountryRepository _repo;
 
@@ -16,12 +17,18 @@ class CountriesProvider extends ChangeNotifier {
   bool hasMore = false;
   bool fromCache = false;
   String query = '';
+  CountryRegion? region;
 
   int _generation = 0;
   bool _disposed = false;
 
   Future<void> search(String q) {
     query = q.trim();
+    return load();
+  }
+
+  Future<void> setRegion(CountryRegion? r) {
+    region = r;
     return load();
   }
 
@@ -32,7 +39,7 @@ class CountriesProvider extends ChangeNotifier {
     moreError = null;
     _notify();
     try {
-      final page = await _repo.search(query: query);
+      final page = await _repo.search(query: query, region: region);
       if (gen != _generation) return;
       items = page.items;
       hasMore = page.hasMore;
@@ -55,7 +62,11 @@ class CountriesProvider extends ChangeNotifier {
     moreError = null;
     _notify();
     try {
-      final page = await _repo.search(query: query, offset: items.length);
+      final page = await _repo.search(
+        query: query,
+        region: region,
+        offset: items.length,
+      );
       if (gen != _generation) return;
       items = [...items, ...page.items];
       hasMore = page.hasMore;

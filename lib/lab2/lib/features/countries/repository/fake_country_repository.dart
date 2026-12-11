@@ -4,6 +4,7 @@ import 'package:trip_planner/features/countries/models/country_links_model.dart'
 import 'package:trip_planner/features/countries/models/country_model.dart';
 import 'package:trip_planner/features/countries/models/country_name_model.dart';
 import 'package:trip_planner/features/countries/models/country_page_model.dart';
+import 'package:trip_planner/features/countries/models/country_region.dart';
 import 'package:trip_planner/features/countries/models/currency_model.dart';
 import 'package:trip_planner/features/countries/repository/country_repository.dart';
 
@@ -20,14 +21,17 @@ class FakeCountryRepository implements CountryRepository {
   int calls = 0;
 
   @override
-  Future<CountryPage> search({String query = '', int offset = 0}) async {
+  Future<CountryPage> search({
+    String query = '',
+    CountryRegion? region,
+    int offset = 0,
+  }) async {
     await _tick();
     final q = query.trim().toLowerCase();
     final matched = [
       for (final c in _countries)
-        if (q.isEmpty ||
-            c.name.common.toLowerCase().contains(q) ||
-            c.capital.toLowerCase().contains(q))
+        if ((q.isEmpty || c.name.common.toLowerCase().contains(q)) &&
+            (region == null || c.region == region.apiName))
           c,
     ];
     final page = matched.skip(offset).take(CountryRepository.pageSize).toList();

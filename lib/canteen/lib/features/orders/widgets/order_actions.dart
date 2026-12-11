@@ -1,0 +1,51 @@
+import 'package:flutter/material.dart';
+
+class OrderActions extends StatelessWidget {
+  const OrderActions({
+    super.key,
+    required this.active,
+    required this.busy,
+    required this.onEdit,
+    required this.onCancel,
+    required this.onDelete,
+  });
+
+  final bool active;
+  final bool busy;
+  final VoidCallback onEdit;
+  final VoidCallback onCancel;
+  final VoidCallback onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    final error = Theme.of(context).colorScheme.error;
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (active) ...[
+            FilledButton.tonalIcon(
+              onPressed: busy ? null : onEdit,
+              icon: const Icon(Icons.edit_outlined),
+              label: const Text('Change'),
+            ),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              onPressed: busy ? null : onCancel,
+              icon: const Icon(Icons.block),
+              label: const Text('Cancel order'),
+            ),
+            const SizedBox(height: 8),
+          ],
+          TextButton.icon(
+            style: TextButton.styleFrom(foregroundColor: error),
+            onPressed: busy ? null : onDelete,
+            icon: const Icon(Icons.delete_outline),
+            label: const Text('Delete from history'),
+          ),
+        ],
+      ),
+    );
+  }
+}

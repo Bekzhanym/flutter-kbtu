@@ -6,6 +6,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:trip_planner/core/api/api_exception.dart';
+import 'package:trip_planner/core/storage/secure_store.dart';
 
 export 'package:http/http.dart' show Client;
 
@@ -16,22 +17,26 @@ class ApiClient {
     this.basePath = '',
     this.fixedQuery = const {},
     this.timeout = defaultTimeout,
+    this._store,
   });
 
   static const Duration defaultTimeout = Duration(seconds: 10);
 
   final http.Client _client;
+  final SecureStore? _store;
   final String host;
   final String basePath;
   final Map<String, String> fixedQuery;
   final Duration timeout;
 
-  Map<String, String> get _headers => const {'Accept': 'application/json'};
-
-  Map<String, String> get _jsonHeaders => const {
-    'Accept': 'application/json',
-    'Content-Type': 'application/json',
-  };
+  Future<Map<String, String>> _headers({bool json = false}) async {
+    final token = await _store?.readToken();
+    return {
+      'Accept': 'application/json',
+      if (json) 'Content-Type': 'application/json',
+      if (token != null) 'Authorization': 'Bearer $token',
+    };
+  }
 
   Uri uri(String path, [Map<String, String>? query]) {
     final q = {...fixedQuery, ...?query};
@@ -39,41 +44,40 @@ class ApiClient {
   }
 
   Future<dynamic> get(String path, {Map<String, String>? query}) async {
+    final headers = await _headers();
     final r = await _send(
       'GET',
-      () => _client.get(uri(path, query), headers: _headers),
+      () => _client.get(uri(path, query), headers: headers),
     );
     _check(r, const {200});
     return _decode(r);
   }
 
   Future<dynamic> post(String path, Object body) async {
+    final headers = await _headers(json: true);
     final r = await _send(
       'POST',
-      () => _client.post(
-        uri(path),
-        headers: _jsonHeaders,
-        body: jsonEncode(body),
-      ),
+      () => _client.post(uri(path), headers: headers, body: jsonEncode(body)),
     );
     _check(r, const {201});
     return _decode(r);
   }
 
   Future<dynamic> put(String path, Object body) async {
+    final headers = await _headers(json: true);
     final r = await _send(
       'PUT',
-      () =>
-          _client.put(uri(path), headers: _jsonHeaders, body: jsonEncode(body)),
+      () => _client.put(uri(path), headers: headers, body: jsonEncode(body)),
     );
     _check(r, const {200});
     return _decode(r);
   }
 
   Future<void> delete(String path) async {
+    final headers = await _headers();
     final r = await _send(
       'DELETE',
-      () => _client.delete(uri(path), headers: _headers),
+      () => _client.delete(uri(path), headers: headers),
     );
     _check(r, const {200, 204});
   }

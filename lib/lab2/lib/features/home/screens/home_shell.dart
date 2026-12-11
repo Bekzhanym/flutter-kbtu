@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:trip_planner/features/countries/screens/countries_screen.dart';
 import 'package:trip_planner/features/home/widgets/trips_badge_icon.dart';
+import 'package:trip_planner/features/settings/screens/settings_screen.dart';
 import 'package:trip_planner/features/trips/screens/trips_screen.dart';
 
 class HomeShell extends StatefulWidget {
@@ -23,6 +24,7 @@ class _HomeShellState extends State<HomeShell> {
         children: [
           const CountriesScreen(),
           TripsScreen(onFindCountry: () => _go(0)),
+          const SettingsScreen(),
         ],
       ),
       bottomNavigationBar: NavigationBar(
@@ -38,6 +40,11 @@ class _HomeShellState extends State<HomeShell> {
             icon: TripsBadgeIcon(selected: false),
             selectedIcon: TripsBadgeIcon(selected: true),
             label: 'My trips',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.settings_outlined),
+            selectedIcon: Icon(Icons.settings),
+            label: 'Settings',
           ),
         ],
       ),

@@ -5,6 +5,7 @@ import 'package:trip_planner/core/api/api_exception.dart';
 import 'package:trip_planner/features/countries/models/country_model.dart';
 import 'package:trip_planner/features/countries/models/country_name_model.dart';
 import 'package:trip_planner/features/countries/models/country_page_model.dart';
+import 'package:trip_planner/features/countries/models/country_region.dart';
 import 'package:trip_planner/features/countries/providers/countries_provider.dart';
 import 'package:trip_planner/features/countries/repository/country_repository.dart';
 import 'package:trip_planner/features/countries/repository/fake_country_repository.dart';
@@ -13,8 +14,11 @@ class _ManualRepo implements CountryRepository {
   final calls = <String, Completer<CountryPage>>{};
 
   @override
-  Future<CountryPage> search({String query = '', int offset = 0}) =>
-      (calls[query] = Completer<CountryPage>()).future;
+  Future<CountryPage> search({
+    String query = '',
+    CountryRegion? region,
+    int offset = 0,
+  }) => (calls[query] = Completer<CountryPage>()).future;
 
   @override
   Future<Country> getByCode(String alpha3) => throw UnimplementedError();

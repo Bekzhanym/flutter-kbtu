@@ -4,6 +4,7 @@ import 'package:trip_planner/core/widgets/empty_view.dart';
 import 'package:trip_planner/core/widgets/error_view.dart';
 import 'package:trip_planner/core/widgets/load_more_footer.dart';
 import 'package:trip_planner/core/widgets/loading_view.dart';
+import 'package:trip_planner/core/widgets/stale_banner.dart';
 import 'package:trip_planner/features/countries/models/country_model.dart';
 import 'package:trip_planner/features/countries/providers/countries_provider.dart';
 import 'package:trip_planner/features/countries/widgets/country_list.dart';
@@ -31,13 +32,15 @@ class CountriesBody extends StatelessWidget {
       return EmptyView(
         icon: Icons.travel_explore,
         title: 'Nothing found',
-        message: 'No country name contains "${p.query}".',
+        message: p.query.isEmpty
+            ? 'No countries in this region.'
+            : 'No country name contains "${p.query}".',
         actionLabel: 'Show all countries',
         actionIcon: Icons.clear,
         onAction: onClear,
       );
     }
-    return CountryList(
+    final list = CountryList(
       countries: p.items,
       onRefresh: () => context.read<CountriesProvider>().load(),
       onNearEnd: () => context.read<CountriesProvider>().loadMore(),
@@ -47,6 +50,13 @@ class CountriesBody extends StatelessWidget {
         error: p.moreError,
         onRetry: () => context.read<CountriesProvider>().loadMore(),
       ),
+    );
+    if (!p.fromCache) return list;
+    return Column(
+      children: [
+        StaleBanner(onRetry: () => context.read<CountriesProvider>().load()),
+        Expanded(child: list),
+      ],
     );
   }
 }

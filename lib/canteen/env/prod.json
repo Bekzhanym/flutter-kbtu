@@ -1,0 +1,7 @@
+{
+  "ENV": "prod",
+  "MEALS_HOST": "www.themealdb.com",
+  "MEALS_BASE_PATH": "/api/json/v1/1",
+  "ORDERS_HOST": "",
+  "ORDERS_BASE_PATH": ""
+}

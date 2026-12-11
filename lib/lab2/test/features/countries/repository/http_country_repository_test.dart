@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:trip_planner/core/api/api_client.dart';
 import 'package:trip_planner/core/api/api_exception.dart';
+import 'package:trip_planner/features/countries/repository/countries_cache.dart';
 import 'package:trip_planner/features/countries/repository/http_country_repository.dart';
 
 import '../models/country_model_test.dart' show canada;
@@ -18,6 +19,7 @@ HttpCountryRepository _repo(Future<http.Response> Function(http.Request) h) =>
         basePath: '/countries/v5',
         fixedQuery: {'api-key': 'test-key'},
       ),
+      CountriesCache(directory: () => Directory.systemTemp.createTemp()),
     );
 
 String _page(List<Map<String, dynamic>> objects, {bool more = false}) =>

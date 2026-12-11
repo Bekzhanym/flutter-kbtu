@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:trip_planner/core/routes/app_routes.dart';
 import 'package:trip_planner/features/countries/models/country_model.dart';
+import 'package:trip_planner/features/countries/models/country_region.dart';
 import 'package:trip_planner/features/countries/providers/countries_provider.dart';
 import 'package:trip_planner/features/countries/widgets/countries_body.dart';
 
@@ -50,7 +51,14 @@ class _CountriesScreenState extends State<CountriesScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Countries'),
+        title: Text(
+          switch (context.select<CountriesProvider, CountryRegion?>(
+            (p) => p.region,
+          )) {
+            null => 'Countries',
+            final r => 'Countries · ${r.apiName}',
+          },
+        ),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(64),
           child: Padding(

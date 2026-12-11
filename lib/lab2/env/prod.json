@@ -1,0 +1,6 @@
+{
+  "ENV": "prod",
+  "COUNTRIES_HOST": "api.restcountries.com",
+  "TRIPS_HOST": "",
+  "TRIPS_BASE_PATH": ""
+}
