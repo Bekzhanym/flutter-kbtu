@@ -1,3 +1,5 @@
+import 'package:kbtu_canteen/core/l10n/generated/app_localizations.dart';
+
 class OrderValidators {
   OrderValidators._();
 
@@ -7,28 +9,33 @@ class OrderValidators {
   static const int maxQuantity = 5;
   static const int commentMax = 140;
 
-  static String? pickup(DateTime? at, DateTime now, {DateTime? unchanged}) {
-    if (at == null) return 'Choose a pickup time';
+  static String? pickup(
+    AppLocalizations l10n,
+    DateTime? at,
+    DateTime now, {
+    DateTime? unchanged,
+  }) {
+    if (at == null) return l10n.pickupEmpty;
     if (at == unchanged) return null;
     final minutes = at.hour * 60 + at.minute;
     if (minutes < opensAt * 60 || minutes > closesAt * 60) {
-      return 'The canteen is open 0$opensAt:00–$closesAt:00';
+      return l10n.pickupClosed('0$opensAt:00', '$closesAt:00');
     }
     if (at.isBefore(now.add(minLead))) {
-      return 'At least ${minLead.inMinutes} minutes from now';
+      return l10n.pickupTooSoon(minLead.inMinutes);
     }
     return null;
   }
 
-  static String? quantity(int q) {
-    if (q < 1) return 'At least one';
-    if (q > maxQuantity) return 'At most $maxQuantity per order';
+  static String? quantity(AppLocalizations l10n, int q) {
+    if (q < 1) return l10n.quantityMin;
+    if (q > maxQuantity) return l10n.quantityMax(maxQuantity);
     return null;
   }
 
-  static String? comment(String? text) {
+  static String? comment(AppLocalizations l10n, String? text) {
     final v = (text ?? '').trim();
-    if (v.length > commentMax) return 'At most $commentMax characters';
+    if (v.length > commentMax) return l10n.commentMax(commentMax);
     return null;
   }
 }

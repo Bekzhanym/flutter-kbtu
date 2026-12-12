@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:kbtu_canteen/core/format/money_format.dart';
+import 'package:kbtu_canteen/core/l10n/l10n_context.dart';
 import 'package:kbtu_canteen/features/menu/models/meal_model.dart';
 import 'package:kbtu_canteen/features/menu/widgets/meal_image.dart';
 
@@ -11,6 +12,7 @@ class MealTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final category = meal.category;
     return ListTile(
       onTap: onTap,
       leading: ClipRRect(
@@ -19,7 +21,10 @@ class MealTile extends StatelessWidget {
       ),
       title: Text(meal.name, maxLines: 2, overflow: TextOverflow.ellipsis),
       subtitle: Text(
-        [?meal.category, ?meal.area].join(' · '),
+        [
+          if (category != null) context.l10n.category(category),
+          ?meal.area,
+        ].join(' · '),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
       ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kbtu_canteen/core/api/api_exception.dart';
 import 'package:kbtu_canteen/core/api/api_exception_message.dart';
+import 'package:kbtu_canteen/core/l10n/l10n_context.dart';
 
 class LoadMoreFooter extends StatelessWidget {
   const LoadMoreFooter({
@@ -24,7 +25,7 @@ class LoadMoreFooter extends StatelessWidget {
             ? TextButton.icon(
                 onPressed: onRetry,
                 icon: const Icon(Icons.refresh),
-                label: Text('${e.message} Retry'),
+                label: Text('${e.message(context.l10n)} ${context.l10n.retry}'),
               )
             : loading
             ? const SizedBox.square(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kbtu_canteen/core/l10n/l10n_context.dart';
 import 'package:kbtu_canteen/core/routes/app_routes.dart';
 import 'package:kbtu_canteen/core/widgets/empty_view.dart';
 import 'package:kbtu_canteen/core/widgets/error_view.dart';
@@ -16,12 +17,13 @@ class OrdersBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final p = context.watch<OrdersProvider>();
     final orders = context.read<OrdersProvider>();
     final lines = p.lines;
 
     if (p.loading && lines.isEmpty) {
-      return const LoadingView(label: 'Loading your orders…');
+      return LoadingView(label: l10n.ordersLoading);
     }
     if (p.error case final e? when lines.isEmpty) {
       return ErrorView(error: e, onRetry: orders.load);
@@ -29,9 +31,9 @@ class OrdersBody extends StatelessWidget {
     if (lines.isEmpty) {
       return EmptyView(
         icon: Icons.receipt_long_outlined,
-        title: 'No orders yet',
-        message: 'Pick a dish from the menu and order it for pickup.',
-        actionLabel: 'Open the menu',
+        title: l10n.ordersEmptyTitle,
+        message: l10n.ordersEmpty,
+        actionLabel: l10n.openMenu,
         actionIcon: Icons.restaurant_menu,
         onAction: onOpenMenu,
       );

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:kbtu_canteen/core/l10n/generated/app_localizations.dart';
+import 'package:kbtu_canteen/core/l10n/l10n_context.dart';
 import 'package:kbtu_canteen/core/routes/app_routes.dart';
 import 'package:kbtu_canteen/features/about/screens/about_screen.dart';
 import 'package:kbtu_canteen/features/auth/providers/auth_provider.dart';
@@ -87,7 +89,12 @@ class _AppState extends State<App> {
   Widget build(BuildContext context) {
     return MaterialApp(
       navigatorKey: _navigator,
-      title: 'KBTU Canteen',
+      onGenerateTitle: (context) => context.l10n.appTitle,
+      locale: context.select<SettingsProvider, Locale>(
+        (s) => s.language.locale,
+      ),
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
       debugShowCheckedModeBanner: false,
       theme: ThemeData(colorSchemeSeed: _seed),
       darkTheme: ThemeData(colorSchemeSeed: _seed, brightness: Brightness.dark),

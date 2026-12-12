@@ -3,6 +3,8 @@ import 'package:kbtu_canteen/core/api/api_exception.dart';
 import 'package:kbtu_canteen/core/api/api_exception_message.dart';
 import 'package:kbtu_canteen/core/format/money_format.dart';
 import 'package:kbtu_canteen/core/format/time_format.dart';
+import 'package:kbtu_canteen/core/l10n/l10n_context.dart';
+import 'package:kbtu_canteen/core/snackbar/app_snackbar.dart';
 import 'package:kbtu_canteen/core/widgets/confirm_dialog.dart';
 import 'package:kbtu_canteen/features/menu/models/meal_model.dart';
 import 'package:kbtu_canteen/features/orders/models/order_model.dart';
@@ -38,7 +40,7 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
 
   static bool _isTomorrow(DateTime? at) {
     if (at == null) return false;
-    return at.dayLabel(DateTime.now()) == 'Tomorrow';
+    return at.daysFrom(DateTime.now()) == 1;
   }
 
   DateTime? get _pickupAt {
@@ -105,9 +107,8 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
       Navigator.of(context).pop(saved);
     } on ApiException catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Not saved. ${e.message}')));
+      final l10n = context.l10n;
+      AppSnackbar.of(context).error(l10n.notSaved(e.message(l10n)));
     }
   }
 
@@ -115,9 +116,9 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
     if (didPop) return;
     final leave = await showConfirmDialog(
       context,
-      title: 'Discard this order?',
-      message: 'What you changed here will be lost.',
-      confirmLabel: 'Discard',
+      title: context.l10n.discardTitle,
+      message: context.l10n.discardText,
+      confirmLabel: context.l10n.discard,
     );
     if (leave && mounted) Navigator.of(context).pop();
   }
@@ -131,6 +132,7 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final saving = context.select<OrdersProvider, bool>((p) => p.saving);
     return ListenableBuilder(
       listenable: _comment,
@@ -138,7 +140,9 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
         canPop: !_dirty,
         onPopInvokedWithResult: _onPop,
         child: Scaffold(
-          appBar: AppBar(title: Text(_isEdit ? 'Change order' : 'New order')),
+          appBar: AppBar(
+            title: Text(_isEdit ? l10n.changeOrder : l10n.newOrder),
+          ),
           body: Form(
             key: _form,
             autovalidateMode: AutovalidateMode.onUserInteraction,
@@ -159,6 +163,7 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
                   timeText: _timeText,
                   onPickTime: _pickTime,
                   validator: (_) => OrderValidators.pickup(
+                    l10n,
                     _pickupAt,
                     DateTime.now(),
                     unchanged: _initial?.pickupAt,
@@ -169,7 +174,7 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
                 const SizedBox(height: 24),
                 FilledButton(
                   onPressed: saving ? null : _save,
-                  child: Text(_isEdit ? 'Save changes' : 'Place order'),
+                  child: Text(_isEdit ? l10n.saveChanges : l10n.placeOrder),
                 ),
               ],
             ),
@@ -185,7 +190,7 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
     return ListTile(
       contentPadding: EdgeInsets.zero,
       leading: const Icon(Icons.restaurant_menu),
-      title: Text(meal?.name ?? 'Dish #${_initial?.mealId}'),
+      title: Text(meal?.name ?? context.l10n.dishNumber('${_initial?.mealId}')),
       subtitle: price == null
           ? null
           : Text('${price.tenge} × $_quantity = ${(price * _quantity).tenge}'),
@@ -194,16 +199,16 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
 
   Widget _commentField() => TextFormField(
     controller: _comment,
-    validator: OrderValidators.comment,
+    validator: (v) => OrderValidators.comment(context.l10n, v),
     maxLines: 3,
     maxLength: OrderValidators.commentMax,
     textInputAction: TextInputAction.done,
     onTapOutside: (_) => FocusScope.of(context).unfocus(),
-    decoration: const InputDecoration(
-      labelText: 'Comment for the kitchen',
-      hintText: 'Optional',
+    decoration: InputDecoration(
+      labelText: context.l10n.kitchenComment,
+      hintText: context.l10n.optional,
       alignLabelWithHint: true,
-      border: OutlineInputBorder(),
+      border: const OutlineInputBorder(),
     ),
   );
 }

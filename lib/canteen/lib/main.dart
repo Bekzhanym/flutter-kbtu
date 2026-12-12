@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kbtu_canteen/app.dart';
 import 'package:kbtu_canteen/core/get_it/injection_container.dart' as di;
+import 'package:kbtu_canteen/core/l10n/app_language.dart';
 import 'package:kbtu_canteen/core/routes/app_routes.dart';
 import 'package:kbtu_canteen/core/storage/storage_keys.dart';
 import 'package:kbtu_canteen/features/auth/providers/auth_provider.dart';
@@ -21,6 +22,9 @@ Future<void> main() async {
 
   final prefs = getIt<SharedPreferencesAsync>();
   final dark = await prefs.getBool(StorageKeys.darkMode) ?? false;
+  final language = AppLanguage.fromCode(
+    await prefs.getString(StorageKeys.language),
+  );
   final lastCategory = await prefs.getString(StorageKeys.lastCategory);
   final seen = await prefs.getBool(StorageKeys.onboardingSeen) ?? false;
   final auth = getIt<AuthProvider>();
@@ -31,8 +35,12 @@ Future<void> main() async {
         Provider<MealRepository>.value(value: getIt<MealRepository>()),
         ChangeNotifierProvider.value(value: auth),
         ChangeNotifierProvider(
-          create: (_) =>
-              SettingsProvider(prefs, dark: dark, lastCategory: lastCategory),
+          create: (_) => SettingsProvider(
+            prefs,
+            dark: dark,
+            lastCategory: lastCategory,
+            language: language,
+          ),
         ),
         ChangeNotifierProvider(
           create: (_) => ProfileProvider(getIt<ProfileRepository>())..load(),

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:kbtu_canteen/core/l10n/l10n_context.dart';
+import 'package:kbtu_canteen/core/snackbar/app_snackbar.dart';
 import 'package:kbtu_canteen/features/profile/providers/profile_provider.dart';
 import 'package:kbtu_canteen/features/profile/validation/profile_validators.dart';
 import 'package:kbtu_canteen/features/profile/widgets/photo_buttons.dart';
@@ -26,9 +28,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       studentId: _studentId.text,
     );
     if (!mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(const SnackBar(content: Text('Profile saved.')));
+    AppSnackbar.of(context).success(context.l10n.profileSaved);
   }
 
   @override
@@ -40,9 +40,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final p = context.watch<ProfileProvider>();
     return Scaffold(
-      appBar: AppBar(title: const Text('Student profile')),
+      appBar: AppBar(title: Text(l10n.studentProfile)),
       body: Form(
         key: _form,
         autovalidateMode: AutovalidateMode.onUserInteraction,
@@ -56,22 +57,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
             const SizedBox(height: 24),
             _field(
               _name,
-              'Full name',
+              l10n.fullName,
               Icons.badge_outlined,
-              ProfileValidators.name,
+              (v) => ProfileValidators.name(l10n, v),
             ),
             const SizedBox(height: 16),
             _field(
               _studentId,
-              'Student ID',
+              l10n.studentId,
               Icons.numbers,
-              ProfileValidators.studentId,
+              (v) => ProfileValidators.studentId(l10n, v),
               caps: TextCapitalization.characters,
             ),
             const SizedBox(height: 24),
             FilledButton(
               onPressed: p.saving ? null : _save,
-              child: const Text('Save'),
+              child: Text(l10n.save),
             ),
           ],
         ),

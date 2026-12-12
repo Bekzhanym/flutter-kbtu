@@ -1,24 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:kbtu_canteen/core/l10n/l10n_context.dart';
 
 Future<bool> showCameraSettingsDialog(BuildContext context) async {
   final open = await showDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
       icon: const Icon(Icons.no_photography_outlined),
-      title: const Text('Camera is turned off'),
-      content: const Text(
-        'You chose "Don\'t allow", so the system will not ask again. '
-        'Open Settings and allow Camera for this app to take a photo. '
-        'You can still choose a photo from the gallery.',
-      ),
+      title: Text(context.l10n.cameraOffTitle),
+      content: Text(context.l10n.cameraOffText),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),
-          child: const Text('Not now'),
+          child: Text(context.l10n.notNow),
         ),
         FilledButton(
           onPressed: () => Navigator.of(context).pop(true),
-          child: const Text('Open settings'),
+          child: Text(context.l10n.openSettings),
         ),
       ],
     ),

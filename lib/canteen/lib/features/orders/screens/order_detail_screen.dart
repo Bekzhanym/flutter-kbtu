@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:kbtu_canteen/core/api/api_exception.dart';
 import 'package:kbtu_canteen/core/api/api_exception_message.dart';
+import 'package:kbtu_canteen/core/l10n/l10n_context.dart';
 import 'package:kbtu_canteen/core/routes/app_routes.dart';
+import 'package:kbtu_canteen/core/snackbar/app_snackbar.dart';
 import 'package:kbtu_canteen/core/widgets/confirm_dialog.dart';
 import 'package:kbtu_canteen/core/widgets/message_view.dart';
 import 'package:kbtu_canteen/features/menu/widgets/meal_image.dart';
@@ -21,28 +23,30 @@ class OrderDetailScreen extends StatelessWidget {
       Navigator.of(context).pushNamed(AppRoutes.orderForm, arguments: line);
 
   Future<void> _cancel(BuildContext context, OrderLine line) async {
+    final l10n = context.l10n;
     final yes = await showConfirmDialog(
       context,
-      title: 'Cancel this order?',
-      message: '${line.title} will not be cooked for you.',
-      confirmLabel: 'Cancel order',
+      title: l10n.cancelOrderTitle,
+      message: l10n.cancelOrderText(line.title(l10n)),
+      confirmLabel: l10n.cancelOrder,
     );
     if (!yes || !context.mounted) return;
-    await _run(context, 'Order cancelled.', () async {
+    await _run(context, l10n.orderCancelled, () async {
       await context.read<OrdersProvider>().cancel(line.order);
     });
   }
 
   Future<void> _delete(BuildContext context, OrderLine line) async {
+    final l10n = context.l10n;
     final yes = await showConfirmDialog(
       context,
-      title: 'Delete this order?',
-      message: '${line.title} will disappear from your history.',
-      confirmLabel: 'Delete',
+      title: l10n.deleteOrderTitle,
+      message: l10n.deleteOrderText(line.title(l10n)),
+      confirmLabel: l10n.delete,
     );
     if (!yes || !context.mounted) return;
     final navigator = Navigator.of(context);
-    final ok = await _run(context, 'Order deleted.', () {
+    final ok = await _run(context, l10n.orderDeleted, () {
       return context.read<OrdersProvider>().delete(line.order.id);
     });
     if (ok) navigator.pop();
@@ -53,31 +57,33 @@ class OrderDetailScreen extends StatelessWidget {
     String done,
     Future<void> Function() call,
   ) async {
-    final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
+    final snackbar = AppSnackbar.of(context);
     try {
       await call();
-      messenger.showSnackBar(SnackBar(content: Text(done)));
+      snackbar.success(done);
       return true;
     } on ApiException catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('Not done. ${e.message}')));
+      snackbar.error(l10n.notDone(e.message(l10n)));
       return false;
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final line = context.select<OrdersProvider, OrderLine?>(
       (p) => p.lineById(id),
     );
     final busy = context.select<OrdersProvider, bool>((p) => p.saving);
     return Scaffold(
-      appBar: AppBar(title: Text(line?.title ?? 'Order')),
+      appBar: AppBar(title: Text(line?.title(l10n) ?? l10n.order)),
       body: line == null
           ? MessageView(
               icon: Icons.search_off,
-              title: 'This order is gone',
-              message: 'It was deleted. Go back to your orders.',
-              actionLabel: 'Go back',
+              title: l10n.orderGoneTitle,
+              message: l10n.orderGone,
+              actionLabel: l10n.goBack,
               actionIcon: Icons.arrow_back,
               onAction: () => Navigator.of(context).maybePop(),
             )

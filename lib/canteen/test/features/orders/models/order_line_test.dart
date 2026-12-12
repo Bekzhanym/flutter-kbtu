@@ -1,4 +1,7 @@
+import 'dart:ui';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kbtu_canteen/core/l10n/generated/app_localizations.dart';
 import 'package:kbtu_canteen/features/menu/repository/fake_meal_repository.dart';
 import 'package:kbtu_canteen/features/orders/models/order_line.dart';
 import 'package:kbtu_canteen/features/orders/models/order_status.dart';
@@ -27,7 +30,10 @@ void main() {
 
     expect(lines.first.meal, isNull);
     expect(lines.first.total, isNull);
-    expect(lines.first.title, 'Dish #52795');
+    expect(
+      lines.first.title(lookupAppLocalizations(const Locale('en'))),
+      'Dish #52795',
+    );
   });
 
   test('activeTotal counts only placed and ready orders', () {

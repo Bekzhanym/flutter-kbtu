@@ -1,3 +1,5 @@
+import 'package:kbtu_canteen/core/l10n/generated/app_localizations.dart';
+
 class ProfileValidators {
   ProfileValidators._();
 
@@ -6,20 +8,18 @@ class ProfileValidators {
 
   static final _studentId = RegExp(r'^\d{2}[A-Z]\d{6}$');
 
-  static String? name(String? text) {
+  static String? name(AppLocalizations l10n, String? text) {
     final v = (text ?? '').trim();
-    if (v.isEmpty) return 'Enter your name';
-    if (v.length < nameMin) return 'At least $nameMin letters';
-    if (v.length > nameMax) return 'At most $nameMax letters';
+    if (v.isEmpty) return l10n.nameEmpty;
+    if (v.length < nameMin) return l10n.nameMin(nameMin);
+    if (v.length > nameMax) return l10n.nameMax(nameMax);
     return null;
   }
 
-  static const String studentIdHint = 'Like 22B030123: year, letter, 6 digits';
-
-  static String? studentId(String? text) {
+  static String? studentId(AppLocalizations l10n, String? text) {
     final v = (text ?? '').trim().toUpperCase();
-    if (v.isEmpty) return 'Enter your student ID';
-    if (!_studentId.hasMatch(v)) return studentIdHint;
+    if (v.isEmpty) return l10n.studentIdEmpty;
+    if (!_studentId.hasMatch(v)) return l10n.studentIdFormat;
     return null;
   }
 }

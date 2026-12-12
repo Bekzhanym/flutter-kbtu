@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:kbtu_canteen/core/l10n/generated/app_localizations.dart';
+import 'package:kbtu_canteen/core/l10n/l10n_context.dart';
 import 'package:kbtu_canteen/core/routes/app_routes.dart';
 import 'package:kbtu_canteen/features/settings/providers/settings_provider.dart';
+import 'package:kbtu_canteen/features/settings/widgets/language_button.dart';
 import 'package:provider/provider.dart';
 
 class OnboardingScreen extends StatefulWidget {
@@ -14,25 +17,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   final _pages = PageController();
   int _page = 0;
 
-  static const _steps = [
-    (
-      Icons.restaurant_menu,
-      'Today\'s menu',
-      'Browse the KBTU canteen menu by category or search a dish by name.',
-    ),
-    (
-      Icons.schedule,
-      'Order for a time',
-      'Pick a dish, choose how many and when you will come between classes.',
-    ),
+  static const _stepCount = 3;
+
+  static List<(IconData, String, String)> _steps(AppLocalizations l10n) => [
+    (Icons.restaurant_menu, l10n.onboardingMenuTitle, l10n.onboardingMenuText),
+    (Icons.schedule, l10n.onboardingTimeTitle, l10n.onboardingTimeText),
     (
       Icons.shopping_bag_outlined,
-      'Skip the queue',
-      'Your order waits for you at the counter. Change or cancel it any time.',
+      l10n.onboardingQueueTitle,
+      l10n.onboardingQueueText,
     ),
   ];
 
-  bool get _last => _page == _steps.length - 1;
+  bool get _last => _page == _stepCount - 1;
 
   Future<void> _finish() async {
     await context.read<SettingsProvider>().markOnboardingSeen();
@@ -53,15 +50,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       appBar: AppBar(
-        actions: [TextButton(onPressed: _finish, child: const Text('Skip'))],
+        actions: [
+          const LanguageButton(),
+          TextButton(onPressed: _finish, child: Text(l10n.skip)),
+        ],
       ),
       body: PageView(
         controller: _pages,
         onPageChanged: (p) => setState(() => _page = p),
         children: [
-          for (final (icon, title, text) in _steps)
+          for (final (icon, title, text) in _steps(l10n))
             _Step(icon: icon, title: title, text: text),
         ],
       ),
@@ -70,7 +71,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           padding: const EdgeInsets.all(16),
           child: FilledButton(
             onPressed: _last ? _finish : _next,
-            child: Text(_last ? 'Get started' : 'Next'),
+            child: Text(_last ? l10n.getStarted : l10n.next),
           ),
         ),
       ),
@@ -95,7 +96,11 @@ class _Step extends StatelessWidget {
           children: [
             Icon(icon, size: 96, color: theme.colorScheme.primary),
             const SizedBox(height: 24),
-            Text(title, style: theme.textTheme.headlineSmall),
+            Text(
+              title,
+              style: theme.textTheme.headlineSmall,
+              textAlign: TextAlign.center,
+            ),
             const SizedBox(height: 12),
             Text(text, textAlign: TextAlign.center),
           ],

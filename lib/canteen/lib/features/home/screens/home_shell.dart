@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:kbtu_canteen/core/l10n/l10n_context.dart';
 import 'package:kbtu_canteen/core/widgets/breakpoints.dart';
+import 'package:kbtu_canteen/features/home/widgets/app_bottom_nav.dart';
 import 'package:kbtu_canteen/features/home/widgets/orders_badge_icon.dart';
 import 'package:kbtu_canteen/features/menu/screens/menu_screen.dart';
 import 'package:kbtu_canteen/features/orders/providers/orders_provider.dart';
@@ -17,12 +19,18 @@ class HomeShell extends StatefulWidget {
 class _HomeShellState extends State<HomeShell> {
   int _tab = 0;
 
-  static const _labels = ['Menu', 'My orders', 'Settings'];
+  List<String> get _labels => [
+    context.l10n.navMenu,
+    context.l10n.navOrders,
+    context.l10n.navSettings,
+  ];
 
   @override
   void initState() {
     super.initState();
-    context.read<OrdersProvider>().load();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) context.read<OrdersProvider>().load();
+    });
   }
 
   void _go(int tab) => setState(() => _tab = tab);
@@ -55,18 +63,22 @@ class _HomeShellState extends State<HomeShell> {
                 ],
               ),
             )
-          : Scaffold(body: pages, bottomNavigationBar: _bar()),
+          : Scaffold(
+              extendBody: true,
+              body: pages,
+              bottomNavigationBar: _bar(),
+            ),
     );
   }
 
-  Widget _bar() => NavigationBar(
-    selectedIndex: _tab,
-    onDestinationSelected: _go,
-    destinations: [
+  Widget _bar() => AppBottomNav(
+    currentIndex: _tab,
+    onTap: _go,
+    items: [
       for (var i = 0; i < _labels.length; i++)
-        NavigationDestination(
+        AppNavItem(
           icon: _icon(i, false),
-          selectedIcon: _icon(i, true),
+          activeIcon: _icon(i, true),
           label: _labels[i],
         ),
     ],

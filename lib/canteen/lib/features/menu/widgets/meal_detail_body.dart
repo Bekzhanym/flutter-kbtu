@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kbtu_canteen/core/l10n/l10n_context.dart';
 import 'package:kbtu_canteen/core/widgets/breakpoints.dart';
 import 'package:kbtu_canteen/core/widgets/error_view.dart';
 import 'package:kbtu_canteen/core/widgets/loading_view.dart';
@@ -23,7 +24,7 @@ class MealDetailBody extends StatelessWidget {
         onRetry: context.read<MealDetailProvider>().load,
       );
     }
-    if (meal == null) return const LoadingView(label: 'Loading the dish…');
+    if (meal == null) return LoadingView(label: context.l10n.dishLoading);
     return LayoutBuilder(
       builder: (context, box) => box.maxWidth >= Breakpoints.wide
           ? _wide(meal, p.loading)

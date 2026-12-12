@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kbtu_canteen/core/l10n/l10n_context.dart';
 import 'package:kbtu_canteen/features/orders/widgets/orders_body.dart';
 
 class OrdersScreen extends StatelessWidget {
@@ -9,7 +10,7 @@ class OrdersScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('My orders')),
+      appBar: AppBar(title: Text(context.l10n.navOrders)),
       body: OrdersBody(onOpenMenu: onOpenMenu),
     );
   }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kbtu_canteen/core/l10n/l10n_context.dart';
 
 class PickupFields extends StatelessWidget {
   const PickupFields({
@@ -18,13 +19,14 @@ class PickupFields extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SegmentedButton<bool>(
-          segments: const [
-            ButtonSegment(value: false, label: Text('Today')),
-            ButtonSegment(value: true, label: Text('Tomorrow')),
+          segments: [
+            ButtonSegment(value: false, label: Text(l10n.today)),
+            ButtonSegment(value: true, label: Text(l10n.tomorrow)),
           ],
           selected: {tomorrow},
           onSelectionChanged: (s) => onDayChanged(s.first),
@@ -35,11 +37,11 @@ class PickupFields extends StatelessWidget {
           readOnly: true,
           onTap: onPickTime,
           validator: validator,
-          decoration: const InputDecoration(
-            labelText: 'Pickup time',
-            hintText: 'Tap to choose',
-            prefixIcon: Icon(Icons.schedule),
-            border: OutlineInputBorder(),
+          decoration: InputDecoration(
+            labelText: l10n.pickupTime,
+            hintText: l10n.tapToChoose,
+            prefixIcon: const Icon(Icons.schedule),
+            border: const OutlineInputBorder(),
           ),
         ),
       ],

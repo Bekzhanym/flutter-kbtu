@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kbtu_canteen/core/l10n/l10n_context.dart';
 import 'package:kbtu_canteen/features/auth/repository/fake_auth_repository.dart';
 import 'package:kbtu_canteen/features/auth/validation/auth_validators.dart';
 
@@ -23,24 +24,24 @@ class _PasswordFieldState extends State<PasswordField> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return TextFormField(
       controller: widget.controller,
       focusNode: widget.focusNode,
       obscureText: _hidden,
-      validator: AuthValidators.password,
+      validator: (v) => AuthValidators.password(l10n, v),
       textInputAction: TextInputAction.done,
       autofillHints: const [AutofillHints.password],
       onFieldSubmitted: (_) => widget.onSubmitted(),
       onTapOutside: (_) => FocusScope.of(context).unfocus(),
       decoration: InputDecoration(
-        labelText: 'Password',
-        helperText:
-            'Demo sign-in: any password of '
-            '${FakeAuthRepository.minPasswordLength}+ characters',
+        labelText: l10n.passwordLabel,
+        helperMaxLines: 2,
+        helperText: l10n.passwordHelper(FakeAuthRepository.minPasswordLength),
         prefixIcon: const Icon(Icons.lock_outline),
         border: const OutlineInputBorder(),
         suffixIcon: IconButton(
-          tooltip: _hidden ? 'Show' : 'Hide',
+          tooltip: _hidden ? l10n.show : l10n.hide,
           icon: Icon(_hidden ? Icons.visibility : Icons.visibility_off),
           onPressed: () => setState(() => _hidden = !_hidden),
         ),

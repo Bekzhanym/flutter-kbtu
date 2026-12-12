@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kbtu_canteen/core/l10n/l10n_context.dart';
 import 'package:kbtu_canteen/features/orders/validation/order_validators.dart';
 
 class QuantityStepper extends StatelessWidget {
@@ -13,16 +14,17 @@ class QuantityStepper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return InputDecorator(
-      decoration: const InputDecoration(
-        labelText: 'Portions',
-        prefixIcon: Icon(Icons.restaurant),
-        border: OutlineInputBorder(),
+      decoration: InputDecoration(
+        labelText: l10n.portions,
+        prefixIcon: const Icon(Icons.restaurant),
+        border: const OutlineInputBorder(),
       ),
       child: Row(
         children: [
           IconButton(
-            tooltip: 'Fewer',
+            tooltip: l10n.fewer,
             onPressed: value > 1 ? () => onChanged(value - 1) : null,
             icon: const Icon(Icons.remove_circle_outline),
           ),
@@ -34,7 +36,7 @@ class QuantityStepper extends StatelessWidget {
             ),
           ),
           IconButton(
-            tooltip: 'More',
+            tooltip: l10n.more,
             onPressed: value < OrderValidators.maxQuantity
                 ? () => onChanged(value + 1)
                 : null,

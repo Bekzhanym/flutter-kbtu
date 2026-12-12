@@ -1,3 +1,4 @@
+import 'package:kbtu_canteen/core/l10n/generated/app_localizations.dart';
 import 'package:kbtu_canteen/features/menu/models/meal_model.dart';
 import 'package:kbtu_canteen/features/orders/models/order_model.dart';
 
@@ -7,7 +8,8 @@ class OrderLine {
   final Order order;
   final Meal? meal;
 
-  String get title => meal?.name ?? 'Dish #${order.mealId}';
+  String title(AppLocalizations l10n) =>
+      meal?.name ?? l10n.dishNumber(order.mealId);
 
   int? get total => switch (meal) {
     final m? => m.price * order.quantity,

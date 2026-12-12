@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kbtu_canteen/core/api/api_exception.dart';
 import 'package:kbtu_canteen/core/api/api_exception_message.dart';
+import 'package:kbtu_canteen/core/l10n/l10n_context.dart';
 
 class RefreshFailedBar extends StatelessWidget {
   const RefreshFailedBar({
@@ -14,6 +15,7 @@ class RefreshFailedBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
     return Material(
       color: scheme.errorContainer,
@@ -25,11 +27,11 @@ class RefreshFailedBar extends StatelessWidget {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                'Not updated. ${error.message}',
+                l10n.notUpdated(error.message(l10n)),
                 style: TextStyle(color: scheme.onErrorContainer),
               ),
             ),
-            TextButton(onPressed: onRetry, child: const Text('Retry')),
+            TextButton(onPressed: onRetry, child: Text(l10n.retry)),
           ],
         ),
       ),

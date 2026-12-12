@@ -1,12 +1,8 @@
 enum OrderStatus {
-  placed('Placed'),
-  ready('Ready'),
-  collected('Collected'),
-  cancelled('Cancelled');
-
-  const OrderStatus(this.label);
-
-  final String label;
+  placed,
+  ready,
+  collected,
+  cancelled;
 
   bool get isActive => this == placed || this == ready;
 }

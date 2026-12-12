@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:kbtu_canteen/core/l10n/l10n_context.dart';
+import 'package:kbtu_canteen/core/snackbar/app_snackbar.dart';
 import 'package:kbtu_canteen/features/profile/providers/profile_provider.dart';
 import 'package:kbtu_canteen/features/profile/widgets/camera_settings_dialog.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -30,8 +32,8 @@ class _PhotoButtonsState extends State<PhotoButtons> {
       if (!mounted) return;
       _say(
         e.code == 'no_available_camera'
-            ? 'This device has no camera.'
-            : 'Could not open the picker.',
+            ? context.l10n.noCamera
+            : context.l10n.pickerFailed,
       );
     }
   }
@@ -45,20 +47,16 @@ class _PhotoButtonsState extends State<PhotoButtons> {
       case PermissionStatus.provisional:
         await _pick(ImageSource.camera);
       case PermissionStatus.denied:
-        _say('No camera access. You can ask again or choose from the gallery.');
+        _say(context.l10n.cameraDenied);
       case PermissionStatus.permanentlyDenied:
         final open = await showCameraSettingsDialog(context);
         if (open) await openAppSettings();
       case PermissionStatus.restricted:
-        _say('The camera is restricted on this device.');
+        _say(context.l10n.cameraRestricted);
     }
   }
 
-  void _say(String text) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(text)));
-  }
+  void _say(String text) => AppSnackbar.of(context).error(text);
 
   @override
   Widget build(BuildContext context) {
@@ -70,12 +68,12 @@ class _PhotoButtonsState extends State<PhotoButtons> {
         FilledButton.tonalIcon(
           onPressed: _takePhoto,
           icon: const Icon(Icons.photo_camera_outlined),
-          label: const Text('Take photo'),
+          label: Text(context.l10n.takePhoto),
         ),
         OutlinedButton.icon(
           onPressed: () => _pick(ImageSource.gallery),
           icon: const Icon(Icons.photo_library_outlined),
-          label: const Text('Choose photo'),
+          label: Text(context.l10n.choosePhoto),
         ),
       ],
     );

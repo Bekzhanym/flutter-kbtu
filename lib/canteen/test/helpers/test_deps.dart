@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:kbtu_canteen/app.dart';
+import 'package:kbtu_canteen/core/l10n/app_language.dart';
+import 'package:kbtu_canteen/core/l10n/generated/app_localizations.dart';
 import 'package:kbtu_canteen/core/storage/secure_store.dart';
 import 'package:kbtu_canteen/features/auth/providers/auth_provider.dart';
 import 'package:kbtu_canteen/features/auth/repository/fake_auth_repository.dart';
@@ -23,6 +26,7 @@ class TestDeps {
     FakeOrderRepository? orders,
     FakeAuthRepository? authRepo,
     String? token = 'tok_student',
+    this.language = AppLanguage.en,
   }) : meals = meals ?? FakeMealRepository(),
        orders = orders ?? FakeOrderRepository(),
        authRepo = authRepo ?? FakeAuthRepository() {
@@ -32,6 +36,7 @@ class TestDeps {
     auth = AuthProvider(this.authRepo, SecureStore(), token: token);
   }
 
+  final AppLanguage language;
   final FakeMealRepository meals;
   final FakeOrderRepository orders;
   final FakeAuthRepository authRepo;
@@ -44,7 +49,7 @@ class TestDeps {
       Provider<MealRepository>.value(value: meals),
       ChangeNotifierProvider.value(value: auth),
       ChangeNotifierProvider(
-        create: (_) => SettingsProvider(prefs, dark: false),
+        create: (_) => SettingsProvider(prefs, dark: false, language: language),
       ),
       ChangeNotifierProvider(create: (_) => ProfileProvider(profiles)),
       ChangeNotifierProvider(
@@ -58,7 +63,13 @@ class TestDeps {
   );
 
   Widget screen(Widget home) => providers(
-    MaterialApp(home: home, onGenerateRoute: App.onGenerateRoute),
+    MaterialApp(
+      home: home,
+      onGenerateRoute: App.onGenerateRoute,
+      locale: language.locale,
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+    ),
   );
 
   Widget app(String initialRoute) => providers(App(initialRoute: initialRoute));

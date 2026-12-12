@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kbtu_canteen/core/l10n/l10n_context.dart';
 
 class StaleBanner extends StatelessWidget {
   const StaleBanner({super.key, required this.onRetry});
@@ -18,11 +19,11 @@ class StaleBanner extends StatelessWidget {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                'Saved data · no connection',
+                context.l10n.staleData,
                 style: TextStyle(color: scheme.onTertiaryContainer),
               ),
             ),
-            TextButton(onPressed: onRetry, child: const Text('Retry')),
+            TextButton(onPressed: onRetry, child: Text(context.l10n.retry)),
           ],
         ),
       ),

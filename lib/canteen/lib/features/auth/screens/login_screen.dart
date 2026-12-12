@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:kbtu_canteen/core/api/api_exception.dart';
 import 'package:kbtu_canteen/core/api/api_exception_message.dart';
+import 'package:kbtu_canteen/core/l10n/l10n_context.dart';
 import 'package:kbtu_canteen/features/auth/providers/auth_provider.dart';
 import 'package:kbtu_canteen/features/auth/validation/auth_validators.dart';
 import 'package:kbtu_canteen/features/auth/widgets/password_field.dart';
+import 'package:kbtu_canteen/features/settings/widgets/language_button.dart';
 import 'package:provider/provider.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -25,8 +27,9 @@ class _LoginScreenState extends State<LoginScreen> {
     await context.read<AuthProvider>().login(_email.text, _password.text);
   }
 
-  String _errorText(ApiException e) =>
-      e is UnauthorizedException ? 'Wrong email or password.' : e.message;
+  String _errorText(ApiException e) => e is UnauthorizedException
+      ? context.l10n.wrongCredentials
+      : e.message(context.l10n);
 
   @override
   void dispose() {
@@ -38,10 +41,14 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final auth = context.watch<AuthProvider>();
     final error = auth.error;
     return Scaffold(
-      appBar: AppBar(title: const Text('Sign in')),
+      appBar: AppBar(
+        title: Text(l10n.signIn),
+        actions: const [LanguageButton()],
+      ),
       body: Form(
         key: _form,
         autovalidateMode: AutovalidateMode.onUserInteraction,
@@ -77,7 +84,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       dimension: 20,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
-                  : const Text('Sign in'),
+                  : Text(l10n.signIn),
             ),
           ],
         ),
@@ -87,17 +94,17 @@ class _LoginScreenState extends State<LoginScreen> {
 
   Widget _emailField() => TextFormField(
     controller: _email,
-    validator: AuthValidators.email,
+    validator: (v) => AuthValidators.email(context.l10n, v),
     keyboardType: TextInputType.emailAddress,
     textInputAction: TextInputAction.next,
     autofillHints: const [AutofillHints.email],
     onFieldSubmitted: (_) => _passwordFocus.requestFocus(),
     onTapOutside: (_) => FocusScope.of(context).unfocus(),
-    decoration: const InputDecoration(
-      labelText: 'KBTU email',
+    decoration: InputDecoration(
+      labelText: context.l10n.emailLabel,
       hintText: 'a_student@kbtu.kz',
-      prefixIcon: Icon(Icons.alternate_email),
-      border: OutlineInputBorder(),
+      prefixIcon: const Icon(Icons.alternate_email),
+      border: const OutlineInputBorder(),
     ),
   );
 }

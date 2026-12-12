@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:kbtu_canteen/core/format/time_format.dart';
+import 'package:kbtu_canteen/core/l10n/l10n_context.dart';
 import 'package:kbtu_canteen/core/routes/app_routes.dart';
+import 'package:kbtu_canteen/core/snackbar/app_snackbar.dart';
 import 'package:kbtu_canteen/features/menu/models/meal_model.dart';
 import 'package:kbtu_canteen/features/menu/providers/meal_detail_provider.dart';
 import 'package:kbtu_canteen/features/menu/repository/meal_repository.dart';
@@ -19,13 +21,12 @@ class MealDetailScreen extends StatelessWidget {
       context,
     ).pushNamed<Order>(AppRoutes.orderForm, arguments: meal);
     if (saved == null || !context.mounted) return;
+    final l10n = context.l10n;
     final when = saved.pickupAt;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          'Ordered. Pick it up ${when.dayLabel(DateTime.now()).toLowerCase()} '
-          'at ${when.hm}.',
-        ),
+    AppSnackbar.of(context).success(
+      l10n.ordered(
+        when.dayLabel(l10n, DateTime.now()).toLowerCase(),
+        when.hm,
       ),
     );
   }
@@ -39,7 +40,7 @@ class MealDetailScreen extends StatelessWidget {
         preview: preview,
       )..loadIfNeeded(),
       child: Scaffold(
-        appBar: AppBar(title: Text(preview?.name ?? 'Dish')),
+        appBar: AppBar(title: Text(preview?.name ?? context.l10n.dish)),
         body: MealDetailBody(onOrder: (meal) => _order(context, meal)),
       ),
     );

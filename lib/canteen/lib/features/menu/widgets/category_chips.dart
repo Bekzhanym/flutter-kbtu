@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kbtu_canteen/core/l10n/l10n_context.dart';
 import 'package:kbtu_canteen/features/menu/models/meal_category_model.dart';
 
 class CategoryChips extends StatelessWidget {
@@ -24,7 +25,7 @@ class CategoryChips extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 4),
               child: ChoiceChip(
-                label: Text(c.name),
+                label: Text(context.l10n.category(c.name)),
                 selected: c.name == selected,
                 onSelected: (_) => onSelected(c.name),
               ),

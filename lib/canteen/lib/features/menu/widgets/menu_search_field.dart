@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kbtu_canteen/core/l10n/l10n_context.dart';
 
 class MenuSearchField extends StatelessWidget {
   const MenuSearchField({
@@ -22,7 +23,7 @@ class MenuSearchField extends StatelessWidget {
         textInputAction: TextInputAction.search,
         onTapOutside: (_) => FocusScope.of(context).unfocus(),
         decoration: InputDecoration(
-          hintText: 'Search a dish',
+          hintText: context.l10n.searchHint,
           prefixIcon: const Icon(Icons.search),
           border: const OutlineInputBorder(),
           isDense: true,
@@ -31,7 +32,7 @@ class MenuSearchField extends StatelessWidget {
             builder: (context, _) => controller.text.isEmpty
                 ? const SizedBox.shrink()
                 : IconButton(
-                    tooltip: 'Clear',
+                    tooltip: context.l10n.clear,
                     icon: const Icon(Icons.close),
                     onPressed: onClear,
                   ),

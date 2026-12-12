@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kbtu_canteen/core/format/money_format.dart';
 import 'package:kbtu_canteen/core/format/time_format.dart';
+import 'package:kbtu_canteen/core/l10n/l10n_context.dart';
 import 'package:kbtu_canteen/features/menu/widgets/meal_image.dart';
 import 'package:kbtu_canteen/features/orders/models/order_line.dart';
 import 'package:kbtu_canteen/features/orders/widgets/order_status_chip.dart';
@@ -13,6 +14,7 @@ class OrderTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final order = line.order;
     final when = order.pickupAt;
     final total = line.total;
@@ -28,11 +30,15 @@ class OrderTile extends StatelessWidget {
           ),
         },
       ),
-      title: Text(line.title, maxLines: 2, overflow: TextOverflow.ellipsis),
+      title: Text(
+        line.title(l10n),
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+      ),
       subtitle: Text(
         [
           '×${order.quantity}',
-          '${when.dayLabel(DateTime.now())} ${when.hm}',
+          '${when.dayLabel(l10n, DateTime.now())} ${when.hm}',
           ?total?.tenge,
         ].join(' · '),
       ),

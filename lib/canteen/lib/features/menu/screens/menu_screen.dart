@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kbtu_canteen/core/l10n/l10n_context.dart';
 import 'package:kbtu_canteen/core/widgets/stale_banner.dart';
 import 'package:kbtu_canteen/features/menu/providers/menu_provider.dart';
 import 'package:kbtu_canteen/features/menu/widgets/category_chips.dart';
@@ -39,7 +40,7 @@ class _MenuScreenState extends State<MenuScreen> {
   Widget build(BuildContext context) {
     final p = context.watch<MenuProvider>();
     return Scaffold(
-      appBar: AppBar(title: const Text('KBTU Canteen')),
+      appBar: AppBar(title: Text(context.l10n.appTitle)),
       body: Column(
         children: [
           MenuSearchField(

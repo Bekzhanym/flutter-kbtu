@@ -1,0 +1,357 @@
+{
+  "@@locale": "en",
+  "appTitle": "KBTU Canteen",
+  "retry": "Retry",
+  "cancel": "Cancel",
+  "goBack": "Go back",
+  "loading": "Loading…",
+  "staleData": "Saved data · no connection",
+  "errorNoConnectionTitle": "No connection",
+  "errorNoConnection": "No connection. Check the network.",
+  "errorUnauthorizedTitle": "Not signed in",
+  "errorUnauthorized": "Your session has ended. Sign in again.",
+  "errorNotFoundTitle": "Not found",
+  "errorNotFound": "It is gone. Go back and pick another one.",
+  "errorClientTitle": "Request refused ({status})",
+  "@errorClientTitle": {
+    "placeholders": {
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "errorClient": "The request was refused ({status}).",
+  "@errorClient": {
+    "placeholders": {
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "errorServerTitle": "Server error ({status})",
+  "@errorServerTitle": {
+    "placeholders": {
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "errorServer": "Server error ({status}). Try again.",
+  "@errorServer": {
+    "placeholders": {
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "errorBadResponseTitle": "Unreadable answer",
+  "errorBadResponse": "The server sent data we could not read.",
+  "today": "Today",
+  "tomorrow": "Tomorrow",
+  "yesterday": "Yesterday",
+  "month": "{month, select, m1{Jan} m2{Feb} m3{Mar} m4{Apr} m5{May} m6{Jun} m7{Jul} m8{Aug} m9{Sep} m10{Oct} m11{Nov} m12{Dec} other{}}",
+  "@month": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "dayMonth": "{day} {month}",
+  "@dayMonth": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "dayMonthYear": "{day} {month} {year}",
+  "@dayMonthYear": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "navMenu": "Menu",
+  "navOrders": "My orders",
+  "navSettings": "Settings",
+  "onboardingMenuTitle": "Today's menu",
+  "onboardingMenuText": "Browse the KBTU canteen menu by category or search a dish by name.",
+  "onboardingTimeTitle": "Order for a time",
+  "onboardingTimeText": "Pick a dish, choose how many and when you will come between classes.",
+  "onboardingQueueTitle": "Skip the queue",
+  "onboardingQueueText": "Your order waits for you at the counter. Change or cancel it any time.",
+  "skip": "Skip",
+  "next": "Next",
+  "getStarted": "Get started",
+  "signIn": "Sign in",
+  "wrongCredentials": "Wrong email or password.",
+  "emailLabel": "KBTU email",
+  "passwordLabel": "Password",
+  "passwordHelper": "Demo sign-in: any password of {min}+ characters",
+  "@passwordHelper": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "show": "Show",
+  "hide": "Hide",
+  "emailEmpty": "Enter your email",
+  "emailInvalid": "This does not look like an email",
+  "emailDomain": "Use your @{domain} email",
+  "@emailDomain": {
+    "placeholders": {
+      "domain": {
+        "type": "String"
+      }
+    }
+  },
+  "passwordEmpty": "Enter your password",
+  "searchHint": "Search a dish",
+  "clear": "Clear",
+  "menuLoading": "Loading the menu…",
+  "nothingFound": "Nothing found",
+  "noMatch": "No dish matches \"{query}\".",
+  "@noMatch": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "clearSearch": "Clear search",
+  "categoryEmptyTitle": "No dishes here today",
+  "categoryEmpty": "This category is empty. Pull to refresh or try again.",
+  "refresh": "Refresh",
+  "category": "{name}",
+  "@category": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dish": "Dish",
+  "dishNumber": "Dish #{id}",
+  "@dishNumber": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "dishPhoto": "Dish photo",
+  "dishLoading": "Loading the dish…",
+  "orderForPickup": "Order for pickup",
+  "ingredients": "Ingredients",
+  "howCooked": "How it is cooked",
+  "ordered": "Ordered. Pick it up {day} at {time}.",
+  "@ordered": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersLoading": "Loading your orders…",
+  "ordersEmptyTitle": "No orders yet",
+  "ordersEmpty": "Pick a dish from the menu and order it for pickup.",
+  "openMenu": "Open the menu",
+  "notUpdated": "Not updated. {reason}",
+  "@notUpdated": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingWaiting": "Nothing waiting for you",
+  "waitingForPickup": "{count} waiting for pickup",
+  "@waitingForPickup": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "toPay": "To pay: {sum}",
+  "@toPay": {
+    "placeholders": {
+      "sum": {
+        "type": "String"
+      }
+    }
+  },
+  "statusPlaced": "Placed",
+  "statusReady": "Ready",
+  "statusCollected": "Collected",
+  "statusCancelled": "Cancelled",
+  "order": "Order",
+  "orderGoneTitle": "This order is gone",
+  "orderGone": "It was deleted. Go back to your orders.",
+  "portions": "Portions",
+  "pickup": "Pickup",
+  "payAtCounter": "To pay at the counter",
+  "comment": "Comment",
+  "orderedAt": "Ordered",
+  "change": "Change",
+  "cancelOrder": "Cancel order",
+  "deleteFromHistory": "Delete from history",
+  "cancelOrderTitle": "Cancel this order?",
+  "cancelOrderText": "{dish} will not be cooked for you.",
+  "@cancelOrderText": {
+    "placeholders": {
+      "dish": {
+        "type": "String"
+      }
+    }
+  },
+  "orderCancelled": "Order cancelled.",
+  "deleteOrderTitle": "Delete this order?",
+  "deleteOrderText": "{dish} will disappear from your history.",
+  "@deleteOrderText": {
+    "placeholders": {
+      "dish": {
+        "type": "String"
+      }
+    }
+  },
+  "delete": "Delete",
+  "orderDeleted": "Order deleted.",
+  "notDone": "Not done. {reason}",
+  "@notDone": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "notSaved": "Not saved. {reason}",
+  "@notSaved": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "discardTitle": "Discard this order?",
+  "discardText": "What you changed here will be lost.",
+  "discard": "Discard",
+  "changeOrder": "Change order",
+  "newOrder": "New order",
+  "saveChanges": "Save changes",
+  "placeOrder": "Place order",
+  "kitchenComment": "Comment for the kitchen",
+  "optional": "Optional",
+  "pickupTime": "Pickup time",
+  "tapToChoose": "Tap to choose",
+  "fewer": "Fewer",
+  "more": "More",
+  "pickupEmpty": "Choose a pickup time",
+  "pickupClosed": "The canteen is open {from}–{to}",
+  "@pickupClosed": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "pickupTooSoon": "At least {minutes} minutes from now",
+  "@pickupTooSoon": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "quantityMin": "At least one",
+  "quantityMax": "At most {max} per order",
+  "@quantityMax": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "commentMax": "At most {max} characters",
+  "@commentMax": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "profile": "Profile",
+  "fillProfile": "Fill in your profile",
+  "profileHint": "Name, student ID, photo",
+  "appearance": "Appearance",
+  "darkMode": "Dark mode",
+  "language": "Language",
+  "app": "App",
+  "about": "About",
+  "signOut": "Sign out",
+  "signOutTitle": "Sign out?",
+  "signOutText": "You will need to sign in again to see your orders.",
+  "studentProfile": "Student profile",
+  "fullName": "Full name",
+  "studentId": "Student ID",
+  "save": "Save",
+  "profileSaved": "Profile saved.",
+  "nameEmpty": "Enter your name",
+  "nameMin": "At least {min} letters",
+  "@nameMin": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "nameMax": "At most {max} letters",
+  "@nameMax": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "studentIdEmpty": "Enter your student ID",
+  "studentIdFormat": "Like 22B030123: year, letter, 6 digits",
+  "takePhoto": "Take photo",
+  "choosePhoto": "Choose photo",
+  "noCamera": "This device has no camera.",
+  "pickerFailed": "Could not open the picker.",
+  "cameraDenied": "No camera access. You can ask again or choose from the gallery.",
+  "cameraRestricted": "The camera is restricted on this device.",
+  "cameraOffTitle": "Camera is turned off",
+  "cameraOffText": "You chose \"Don't allow\", so the system will not ask again. Open Settings and allow Camera for this app to take a photo. You can still choose a photo from the gallery.",
+  "notNow": "Not now",
+  "openSettings": "Open settings",
+  "version": "Version",
+  "buildMode": "Build mode",
+  "data": "Data",
+  "dataFake": "fakes",
+  "dataReal": "real API",
+  "environment": "Environment",
+  "menuHost": "Menu host",
+  "ordersHost": "Orders host",
+  "hostFake": "fake (offline)",
+  "licences": "Licences"
+}

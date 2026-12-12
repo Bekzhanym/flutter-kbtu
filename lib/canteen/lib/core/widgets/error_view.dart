@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kbtu_canteen/core/api/api_exception.dart';
 import 'package:kbtu_canteen/core/api/api_exception_message.dart';
+import 'package:kbtu_canteen/core/l10n/l10n_context.dart';
 import 'package:kbtu_canteen/core/widgets/message_view.dart';
 
 class ErrorView extends StatelessWidget {
@@ -11,29 +12,33 @@ class ErrorView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final (icon, title) = switch (error) {
-      NoConnectionException() => (Icons.wifi_off, 'No connection'),
-      UnauthorizedException() => (Icons.lock_outline, 'Not signed in'),
-      NotFoundException() => (Icons.search_off, 'Not found'),
+      NoConnectionException() => (Icons.wifi_off, l10n.errorNoConnectionTitle),
+      UnauthorizedException() => (
+        Icons.lock_outline,
+        l10n.errorUnauthorizedTitle,
+      ),
+      NotFoundException() => (Icons.search_off, l10n.errorNotFoundTitle),
       ClientErrorException(:final status) => (
         Icons.block,
-        'Request refused ($status)',
+        l10n.errorClientTitle(status),
       ),
       ServerException(:final status) => (
         Icons.dns_outlined,
-        'Server error ($status)',
+        l10n.errorServerTitle(status),
       ),
       BadResponseException() => (
         Icons.bug_report_outlined,
-        'Unreadable answer',
+        l10n.errorBadResponseTitle,
       ),
     };
     final gone = error is NotFoundException;
     return MessageView(
       icon: icon,
       title: title,
-      message: error.message,
-      actionLabel: gone ? 'Go back' : 'Retry',
+      message: error.message(l10n),
+      actionLabel: gone ? l10n.goBack : l10n.retry,
       actionIcon: gone ? Icons.arrow_back : Icons.refresh,
       onAction: gone ? () => Navigator.of(context).maybePop() : onRetry,
       isError: true,

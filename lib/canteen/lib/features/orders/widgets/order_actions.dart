@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kbtu_canteen/core/l10n/l10n_context.dart';
 
 class OrderActions extends StatelessWidget {
   const OrderActions({
@@ -18,6 +19,7 @@ class OrderActions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final error = Theme.of(context).colorScheme.error;
     return Padding(
       padding: const EdgeInsets.all(16),
@@ -28,13 +30,13 @@ class OrderActions extends StatelessWidget {
             FilledButton.tonalIcon(
               onPressed: busy ? null : onEdit,
               icon: const Icon(Icons.edit_outlined),
-              label: const Text('Change'),
+              label: Text(l10n.change),
             ),
             const SizedBox(height: 8),
             OutlinedButton.icon(
               onPressed: busy ? null : onCancel,
               icon: const Icon(Icons.block),
-              label: const Text('Cancel order'),
+              label: Text(l10n.cancelOrder),
             ),
             const SizedBox(height: 8),
           ],
@@ -42,7 +44,7 @@ class OrderActions extends StatelessWidget {
             style: TextButton.styleFrom(foregroundColor: error),
             onPressed: busy ? null : onDelete,
             icon: const Icon(Icons.delete_outline),
-            label: const Text('Delete from history'),
+            label: Text(l10n.deleteFromHistory),
           ),
         ],
       ),

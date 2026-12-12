@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kbtu_canteen/core/l10n/l10n_context.dart';
 
 class MealImage extends StatelessWidget {
   const MealImage(this.url, {super.key, this.size});
@@ -21,7 +22,7 @@ class MealImage extends StatelessWidget {
       child: Image.network(
         url,
         fit: BoxFit.cover,
-        semanticLabel: 'Dish photo',
+        semanticLabel: context.l10n.dishPhoto,
         errorBuilder: (_, _, _) => fallback,
         loadingBuilder: (_, child, progress) =>
             progress == null ? child : fallback,

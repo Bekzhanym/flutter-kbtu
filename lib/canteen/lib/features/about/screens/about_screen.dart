@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:kbtu_canteen/core/env.dart';
+import 'package:kbtu_canteen/core/l10n/generated/app_localizations.dart';
+import 'package:kbtu_canteen/core/l10n/l10n_context.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 class AboutScreen extends StatefulWidget {
@@ -19,9 +21,8 @@ class _AboutScreenState extends State<AboutScreen> {
       ? 'profile'
       : 'debug';
 
-  static String get _ordersHost => Env.useFakes || Env.ordersHost.isEmpty
-      ? 'fake (offline)'
-      : Env.ordersHost;
+  static String _ordersHost(AppLocalizations l10n) =>
+      Env.useFakes || Env.ordersHost.isEmpty ? l10n.hostFake : Env.ordersHost;
 
   Widget _row(IconData icon, String label, String value) => ListTile(
     leading: Icon(icon),
@@ -31,8 +32,9 @@ class _AboutScreenState extends State<AboutScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
-      appBar: AppBar(title: const Text('About')),
+      appBar: AppBar(title: Text(l10n.about)),
       body: FutureBuilder<PackageInfo>(
         future: _info,
         builder: (context, snap) {
@@ -42,26 +44,26 @@ class _AboutScreenState extends State<AboutScreen> {
               : '${info.version} (${info.buildNumber})';
           return ListView(
             children: [
-              _row(Icons.tag, 'Version', version),
-              _row(Icons.build_outlined, 'Build mode', _mode),
+              _row(Icons.tag, l10n.version, version),
+              _row(Icons.build_outlined, l10n.buildMode, _mode),
               _row(
                 Icons.science_outlined,
-                'Data',
-                Env.useFakes ? 'fakes' : 'real API',
+                l10n.data,
+                Env.useFakes ? l10n.dataFake : l10n.dataReal,
               ),
-              _row(Icons.layers_outlined, 'Environment', Env.name),
+              _row(Icons.layers_outlined, l10n.environment, Env.name),
               _row(
                 Icons.restaurant_menu,
-                'Menu host',
-                Env.useFakes ? 'fake (offline)' : Env.mealsHost,
+                l10n.menuHost,
+                Env.useFakes ? l10n.hostFake : Env.mealsHost,
               ),
-              _row(Icons.cloud_outlined, 'Orders host', _ordersHost),
+              _row(Icons.cloud_outlined, l10n.ordersHost, _ordersHost(l10n)),
               ListTile(
                 leading: const Icon(Icons.description_outlined),
-                title: const Text('Licences'),
+                title: Text(l10n.licences),
                 onTap: () => showLicensePage(
                   context: context,
-                  applicationName: 'KBTU Canteen',
+                  applicationName: l10n.appTitle,
                   applicationVersion: version,
                 ),
               ),
